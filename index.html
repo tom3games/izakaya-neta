@@ -204,7 +204,10 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
 .endBtns{flex:none;display:flex;flex-direction:column;gap:6px;width:min(100%,380px);align-items:center}
 .endBtns .row{display:flex;gap:6px;width:100%}
 .endBtns .row button{flex:1;min-height:44px;border-radius:8px;font-weight:700;font-size:14px;background:rgba(32,20,12,.85);color:#f3dfbf;border:1px solid #8a6440}
-#bAgain{width:100%}
+#bAgain{flex:1;min-width:0}
+#bPost.xsq{position:relative;flex:none;width:58px;padding:0;display:flex;align-items:center;justify-content:center;background:#000;border:1px solid #8a6440}
+#bPost.xsq svg{width:24px;height:24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #endFoot{display:flex;flex-direction:column;align-items:center}
 @media (max-height:700px){
   #bill{padding:11px 13px 10px;gap:3px}#bill h3{font-size:24px}#bill .big1 b{font-size:26px}#bill .nick b{font-size:23px}#bill .it{font-size:13px}#bill .inv{width:70px;height:70px;font-size:16px}
@@ -265,8 +268,7 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
   <section id="vEnd" class="view" hidden><div class="wrap">
     <div id="billBox"><div id="bill"></div></div>
     <div class="endBtns">
-      <button id="bAgain" class="big">もう一軒</button>
-      <div class="row"><button id="bPost">Xでポスト</button></div>
+      <div class="row"><button id="bAgain" class="big">もう一軒</button><button id="bPost" class="xsq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z" fill="#fff"/></svg><span class="sr"></span></button></div>
       <div id="endFoot" data-home-slot></div>
     </div>
   </div></section>
@@ -306,7 +308,7 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
 <script src="sfx.js?v=1"></script>
 <script src="data.js?v=1"></script>
 <script src="judge.js?v=1"></script>
-<script src="game.js?v=2"></script>
+<script src="game.js?v=3"></script>
 <script src="support.js?v=4" data-ja="生ビール" data-en="a beer"></script>
 </body>
 </html>

@@ -49,7 +49,7 @@
     $('#tName').innerHTML = lang === 'ja' ? '<span>飲み会の</span><span>沈黙を埋めろ</span>' : '<span>Fill the</span><span>Silence</span>'
     $('#tName').classList.toggle('en', lang !== 'ja')
     $('#tSub').textContent = t.sub; $('#bStart').textContent = t.start; $('#bHow').textContent = t.how; $('#bLang').textContent = t.lang
-    $('#bSay').textContent = t.say; $('#bKanpai').textContent = t.kanpai; $('#bAgain').textContent = t.again; $('#bPost').textContent = t.post
+    $('#bSay').textContent = t.say; $('#bKanpai').textContent = t.kanpai; $('#bAgain').textContent = t.again; $('#bPost').setAttribute('aria-label', t.post); $('#bPost .sr').textContent = t.post
     $('#lbBeer').textContent = t.beer; $('#lbMiss').textContent = t.miss; $('#loadTx').textContent = t.loading
     $('#howH').textContent = t.how; $('#howOl').innerHTML = t.howBody.map(x => `<li>${x}</li>`).join(''); $('#howMore').textContent = t.howMore.join(' '); $('#howPriv').textContent = t.privacy; $('#bHowClose').textContent = t.close; $('#privLink').textContent = t.privacyLink
     const best = +store.get('izk_best') || 0
