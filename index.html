@@ -137,10 +137,15 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
 #tName span:nth-child(2){margin-top:min(7vw,4.2svh,40px)}
 #tName.en{flex-direction:column;align-items:center;justify-content:center}
 #tName.en span{writing-mode:horizontal-tb;font-family:var(--brush);font-size:min(12vw,54px);margin:0}
-#tLow{position:absolute;left:0;right:0;bottom:0;top:min(48%,400px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:16px 16px calc(22px + calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px)))}
+/* 広告の場所（#tmStartAd）を始めるボタンの下に入れるため、下側の箱は下寄せの縦並びの中に置く（見た目は同じ） */
+#vTitle:not([hidden]){display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(22px + calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px)))}
+#tLow{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:16px 16px 0;z-index:3}
+.tRow{display:flex;align-items:center;gap:12px}
+.qBtn{flex:none;width:56px;height:56px;border-radius:50%;color:#fff3dc;font-family:var(--hand);font-size:26px;border:2px solid rgba(243,223,191,.7);background:rgba(20,12,8,.6);text-shadow:0 1px 3px #000}
+#vTitle:not([hidden]) ~ #corner #bHelp{display:none}
 #tSub{font-family:var(--hand);font-size:18px;color:#fff3dc;text-shadow:0 1px 3px #000,0 0 12px #000;text-align:center}
 #tBest{font-family:var(--hand);font-size:14px;color:#d9be98;min-height:18px}
-.big{width:min(80vw,300px);min-height:58px;border-radius:8px;background:var(--red);color:#fff3e2;font-weight:800;font-size:20px;letter-spacing:.12em;box-shadow:0 5px 0 var(--red2),0 10px 22px rgba(0,0,0,.45)}
+.big{width:min(66vw,240px);min-height:58px;border-radius:8px;background:var(--red);color:#fff3e2;font-weight:800;font-size:20px;letter-spacing:.12em;box-shadow:0 5px 0 var(--red2),0 10px 22px rgba(0,0,0,.45)}
 .big:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red2)}
 .tLinks{display:flex;gap:20px}
 .tLinks button{min-height:44px;padding:0 18px;color:#fff3dc;font-family:var(--hand);font-size:17px;text-shadow:0 1px 3px #000,0 0 10px #000;border:1px solid rgba(243,223,191,.45);border-radius:22px;background:rgba(20,12,8,.45)}
@@ -217,6 +222,12 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
   #meetName{font-size:25px}
   .menuPaper{font-size:14px;line-height:1.5;padding:12px}
 }
+/* 背の低い画面（X のアプリの中など）: スタート画面の広告の場所を空ける */
+@media (max-height:720px){
+  #tName{top:calc(48px + env(safe-area-inset-top));height:auto}#tName span{font-size:min(9vw,5svh,46px)}#tName span:nth-child(2){margin-top:4px}#tName.en span{font-size:min(10vw,44px)}
+  #tLow{gap:6px;padding-top:6px}#tSub{font-size:15px}#tBest{font-size:12px;min-height:0}.big{min-height:46px;font-size:18px}.qBtn{width:46px;height:46px;font-size:22px}
+}
+@media (max-height:640px){#tSub{display:none}#tmStartAd{margin-bottom:6px!important}}
 </style>
 </head>
 <body>
@@ -231,8 +242,7 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
     <div id="tLow">
       <p id="tSub">打ったネタで、場の空気が決まる</p>
       <p id="tBest"></p>
-      <button id="bStart" class="big">入店する</button>
-      <div class="tLinks"><button id="bHow">遊び方</button></div>
+      <div class="tRow"><button id="bStart" class="big">入店する</button><button id="bHow" class="qBtn" aria-label="遊び方">?</button></div>
     </div>
   </section>
 
@@ -308,7 +318,7 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
 <script src="sfx.js?v=1"></script>
 <script src="data.js?v=1"></script>
 <script src="judge.js?v=1"></script>
-<script src="game.js?v=3"></script>
+<script src="game.js?v=4"></script>
 <script src="support.js?v=4" data-ja="生ビール" data-en="a beer"></script>
 </body>
 </html>
