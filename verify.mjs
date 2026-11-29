@@ -126,9 +126,9 @@ await t('通し: タイトル → 顔ぶれ → 乾杯 → 打つ → 判定 →
   expect(!r.xss && r.imgs === 0, 'html injected'); expect(r.bill.includes('ラーメン'), 'bill lacks neta')
   expect(r.sm.tsunai === r.tally, 'tally'); return { seen, tsunai: r.sm.tsunai, nick: r.sm.nick }
 })
-await t('通し: 伝票の画像（1080x1350・中身あり）とXの文にネタが入らない', async () => {
-  const r = await q.evaluate(async () => { const c = await izk.billPNG(); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0, s2 = 0, n = 0; for (let i = 0; i < d.length; i += 4 * 97) { const v = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; s += v; s2 += v * v; n++ } return { w: c.width, h: c.height, varc: Math.round(s2 / n - (s / n) ** 2), url: decodeURIComponent(izk.postURL()) } })
-  expect(r.w === 1080 && r.h === 1350 && r.varc > 500, JSON.stringify(r)); expect(!/ラーメン|替え玉/.test(r.url) && /x\.com\/intent\/post/.test(r.url), r.url); return { varc: r.varc }
+await t('通し: Xの文にネタが入らない', async () => {
+  const r = await q.evaluate(async () => { return { url: decodeURIComponent(izk.postURL()) } })
+  expect(!/ラーメン|替え玉/.test(r.url) && /x\.com\/intent\/post/.test(r.url), r.url); return { url: r.url }
 })
 await t('ネタは外へ送らない（通しの間の通信は自分のサイトと文字の読み込みだけ）', async () => {
   const other = q.reqs.filter(u => !u.startsWith(URL0) && !/fonts\.(googleapis|gstatic)\.com/.test(u) && !u.startsWith('data:') && !u.startsWith('blob:'))

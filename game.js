@@ -49,7 +49,7 @@
     $('#tName').innerHTML = lang === 'ja' ? '<span>飲み会の</span><span>沈黙を埋めろ</span>' : '<span>Fill the</span><span>Silence</span>'
     $('#tName').classList.toggle('en', lang !== 'ja')
     $('#tSub').textContent = t.sub; $('#bStart').textContent = t.start; $('#bHow').textContent = t.how; $('#bLang').textContent = t.lang
-    $('#bSay').textContent = t.say; $('#bKanpai').textContent = t.kanpai; $('#bAgain').textContent = t.again; $('#bSave').textContent = t.save; $('#bPost').textContent = t.post
+    $('#bSay').textContent = t.say; $('#bKanpai').textContent = t.kanpai; $('#bAgain').textContent = t.again; $('#bPost').textContent = t.post
     $('#lbBeer').textContent = t.beer; $('#lbMiss').textContent = t.miss; $('#loadTx').textContent = t.loading
     $('#howH').textContent = t.how; $('#howOl').innerHTML = t.howBody.map(x => `<li>${x}</li>`).join(''); $('#howMore').textContent = t.howMore.join(' '); $('#howPriv').textContent = t.privacy; $('#bHowClose').textContent = t.close; $('#privLink').textContent = t.privacyLink
     const best = +store.get('izk_best') || 0
@@ -357,10 +357,18 @@
     const best = Math.max(+store.get('izk_best') || 0, sm.tsunai); store.set('izk_best', String(best))
     if (window.TM) TM.end(sm.tsunai, N.win)
     window.izk.summary = sm
-    bill(sm); show('vEnd'); state = 'end'; sfx('paper')
+    bill(sm); show('vEnd'); fitBill(); state = 'end'; sfx('paper')
   }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
   const yen = n => '¥' + n.toLocaleString('en-US')
+  // 結果の伝票を、見える高さに収まる大きさに縮める（広告の枠が入って高さが減っても、ニックネームとお会計が切れない）
+  function fitBill() {
+    const b = $('#bill'), box = $('#billBox'); if (!b || $('#vEnd').hidden) return
+    b.style.setProperty('--bs', 1)
+    const h = b.offsetHeight, a = box.clientHeight; if (!h || !a) return
+    b.style.setProperty('--bs', Math.max(0.5, Math.min(1, (a - 8) / h)).toFixed(3))
+  }
+  if (window.ResizeObserver) new ResizeObserver(fitBill).observe($('#billBox'))
   function bill(sm) {
     const t = T(), V = v => D.VERDICT[v][lang === 'ja' ? 0 : 1], nick = D.NICK[sm.nick][lang === 'ja' ? 0 : 1]
     const it = (h, bad) => `<div class="it${bad ? ' bad' : ''}"><span>「${esc(h.text)}」</span><i>${V(h.v)}</i></div>`
@@ -372,35 +380,6 @@
       <div class="nickRow"><div class="nick"><small>${t.nick}</small><b>${esc(nick)}</b></div><div class="inv${sm.invite ? '' : ' no'}">${t.invite[sm.invite ? 0 : 1]}</div></div>
       <div class="pay"><span>${t.pay}${sm.cringe ? `<small>（${t.meiwaku}）</small>` : ''}</span><b>${yen(sm.pay)}</b></div>`
   }
-  // 伝票を1枚の画像に（SNS に貼る用。縦 1080x1350）
-  async function billPNG() {
-    try { await document.fonts.ready } catch (e) {}
-    const sm = window.izk.summary, t = T(), c = document.createElement('canvas'); c.width = 1080; c.height = 1350
-    const g = c.getContext('2d'), H = '"Zen Kurenaido","Hiragino Maru Gothic ProN",sans-serif', B = '"Yuji Boku","Hiragino Mincho ProN",serif'
-    g.fillStyle = '#2a180d'; g.fillRect(0, 0, 1080, 1350)
-    const bg = await loadImg('img/bg.webp'); if (bg) { g.globalAlpha = 0.45; g.drawImage(bg, 0, -200, 1080, 1620); g.globalAlpha = 1 }
-    g.save(); g.translate(540, 680); g.rotate(-0.02); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 40; g.fillStyle = '#fbf7ee'; g.fillRect(-400, -600, 800, 1200); g.shadowBlur = 0
-    g.fillStyle = '#2a1a10'; g.textAlign = 'center'; g.font = `96px ${B}`; g.fillText(t.bill, 0, -470)
-    g.font = `34px ${H}`; g.fillStyle = '#6b5a48'; g.textAlign = 'left'; g.fillText(`${t.store}  ${t.table}3`, -350, -400); g.textAlign = 'right'; g.fillText(`19:00〜${sm.until}`, 350, -400)
-    g.strokeStyle = '#b9a88c'; g.setLineDash([10, 8]); g.lineWidth = 3; g.beginPath(); g.moveTo(-350, -375); g.lineTo(350, -375); g.stroke(); g.setLineDash([])
-    g.textAlign = 'left'; g.fillStyle = '#2a1a10'; g.font = `44px ${H}`; g.fillText(t.tsunai, -350, -300); g.textAlign = 'right'; g.fillStyle = '#b8322a'; g.font = `96px ${H}`; g.fillText(t.cnt(sm.tsunai), 350, -290)
-    const clip = (s, n) => { const a = Array.from(s); return a.length > n ? a.slice(0, n).join('') + '…' : s }
-    let y = -220
-    const sec = (lab, list, col) => { g.textAlign = 'left'; g.fillStyle = '#6b5a48'; g.font = `32px ${H}`; g.fillText(lab, -350, y); y += 54; if (!list.length) { g.fillStyle = '#2a1a10'; g.font = `38px ${H}`; g.fillText(lang === 'ja' ? 'なし' : 'none', -330, y); y += 60 } for (const h of list) { g.fillStyle = '#2a1a10'; g.font = `38px ${H}`; g.fillText('「' + clip(h.text, lang === 'ja' ? 15 : 26) + '」', -340, y); g.textAlign = 'right'; g.fillStyle = col; g.font = `32px ${H}`; g.fillText(D.VERDICT[h.v][lang === 'ja' ? 0 : 1], 350, y); g.textAlign = 'left'; y += 60 } y += 10 }
-    sec(t.topN, sm.good, '#b8322a'); sec(t.worstN, sm.bad, '#3e6488')
-    g.strokeStyle = '#b9a88c'; g.setLineDash([10, 8]); g.beginPath(); g.moveTo(-350, y - 10); g.lineTo(350, y - 10); g.stroke(); g.setLineDash([])
-    g.textAlign = 'center'; g.fillStyle = '#6b5a48'; g.font = `32px ${H}`; g.fillText(t.nick, 0, y + 40); g.fillStyle = '#2a1a10'; g.font = `84px ${B}`; g.fillText(D.NICK[sm.nick][lang === 'ja' ? 0 : 1], 0, y + 135)
-    g.textAlign = 'left'; g.font = `36px ${H}`; g.fillText(t.pay, -350, 540); g.textAlign = 'right'; g.font = `64px ${H}`; g.fillText(yen(sm.pay), 350, 545)
-    g.save(); g.translate(250, 400); g.rotate(-0.25); g.strokeStyle = g.fillStyle = sm.invite ? '#b8322a' : '#3e6488'; g.lineWidth = 7; g.beginPath(); g.arc(0, 0, 100, 0, Math.PI * 2); g.stroke(); g.textAlign = 'center'; g.font = `44px ${B}`; const iv = t.invite[sm.invite ? 0 : 1]; if (lang === 'ja' && iv.length > 4) { g.fillText(iv.slice(0, 3), 0, -6); g.fillText(iv.slice(3), 0, 44) } else g.fillText(iv, 0, 14); g.restore()
-    g.restore()
-    g.fillStyle = '#fbe9cc'; g.textAlign = 'center'; g.font = `40px ${B}`; g.fillText(T().title, 540, 1325)
-    return c
-  }
-  $('#bSave').addEventListener('click', async () => {
-    const c = await billPNG(); window.izk.lastPNG = c.width + 'x' + c.height
-    if (window.TM) TM.share('save')
-    c.toBlob(b => { if (!b) return; const f = new File([b], 'izakaya-neta.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] }) && /iPhone|iPad|Android/.test(navigator.userAgent)) { navigator.share({ files: [f] }).catch(() => {}) } else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'izakaya-neta.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) } }, 'image/png')
-  })
   const postURL = () => { const sm = window.izk.summary, t = T(); return 'https://x.com/intent/post?text=' + encodeURIComponent(t.postText(sm.tsunai, D.NICK[sm.nick][lang === 'ja' ? 0 : 1])) + '&url=' + encodeURIComponent('https://tom3games.com/play/izakaya-neta/') + '&hashtags=' + encodeURIComponent(t.tag) }
   $('#bPost').addEventListener('click', () => { if (window.TM) TM.share('x'); window.open(postURL(), '_blank', 'noopener') })
   $('#bAgain').addEventListener('click', () => { sfx('tap'); startNight() })
@@ -435,7 +414,7 @@
     type(text) { const i = $('#neta'); i.value = text; i.dispatchEvent(new Event('input')) },
     xy(sel) { const el = typeof sel === 'string' ? (seatEls[sel] ? seatEls[sel].querySelector('.hit') : document.querySelector(sel)) : sel; if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height } },
     dbg: { fast(b) { SPEED = b ? 0.04 : 1 }, skip() { if (skipper) skipper() } },
-    billPNG, postURL,
+    postURL,
   }
   window.__izkReady = true
 })()

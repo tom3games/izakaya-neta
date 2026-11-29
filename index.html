@@ -181,8 +181,8 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
 #vEnd{z-index:20;background:rgba(14,8,5,.8)}
 #vEnd .wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:calc(58px + env(safe-area-inset-top)) 12px calc(10px + calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px)))}
 #billBox{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
-#bill{position:relative;width:min(100%,380px);max-height:100%;background:#fbf7ee;color:var(--ink);font-family:var(--hand);padding:16px 16px 14px;box-shadow:0 10px 26px rgba(0,0,0,.55);transform:rotate(-1.2deg);overflow:hidden;display:flex;flex-direction:column;gap:5px;animation:billIn .5s ease-out}
-@keyframes billIn{0%{transform:translateY(40%) rotate(4deg);opacity:0}100%{transform:rotate(-1.2deg);opacity:1}}
+#bill{position:relative;width:min(100%,380px);max-height:none;flex:none;background:#fbf7ee;color:var(--ink);font-family:var(--hand);padding:16px 16px 14px;box-shadow:0 10px 26px rgba(0,0,0,.55);transform:rotate(-1.2deg) scale(var(--bs,1));overflow:hidden;display:flex;flex-direction:column;gap:5px;animation:billIn .5s ease-out}
+@keyframes billIn{0%{transform:translateY(40%) rotate(4deg);opacity:0}100%{transform:rotate(-1.2deg) scale(var(--bs,1));opacity:1}}
 #bill::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(90deg,#c9b99c 0 2px,transparent 2px 7px);opacity:.5}
 #bill h3{font-family:var(--brush);font-weight:400;font-size:30px;text-align:center;letter-spacing:.3em;color:var(--ink)}
 #bill .meta{display:flex;justify-content:space-between;font-size:13px;color:#6b5a48;border-bottom:1.5px dashed #b9a88c;padding-bottom:4px}
@@ -266,7 +266,7 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
     <div id="billBox"><div id="bill"></div></div>
     <div class="endBtns">
       <button id="bAgain" class="big">もう一軒</button>
-      <div class="row"><button id="bSave">伝票を保存</button><button id="bPost">Xでポスト</button></div>
+      <div class="row"><button id="bPost">Xでポスト</button></div>
       <div id="endFoot" data-home-slot></div>
     </div>
   </div></section>
@@ -306,7 +306,7 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
 <script src="sfx.js?v=1"></script>
 <script src="data.js?v=1"></script>
 <script src="judge.js?v=1"></script>
-<script src="game.js?v=1"></script>
+<script src="game.js?v=2"></script>
 <script src="support.js?v=4" data-ja="生ビール" data-en="a beer"></script>
 </body>
 </html>
