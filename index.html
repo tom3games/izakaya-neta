@@ -228,6 +228,8 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
   #tLow{gap:6px;padding-top:6px}#tSub{font-size:15px}#tBest{font-size:12px;min-height:0}.big{min-height:46px;font-size:18px}.qBtn{width:46px;height:46px;font-size:22px}
 }
 @media (max-height:640px){#tSub{display:none}#tmStartAd{margin-bottom:6px!important}}
+/* X のアプリの中など背の低い画面: 縦書きのタイトルを小さく上へ詰め、広告を下の余白へ少し食い込ませて(-16px)、スタート画面の広告の場所を空ける（広告が出ない時は何も変わらない） */
+@media (max-height:600px){#tName{top:calc(8px + env(safe-area-inset-top))}#tName span{font-size:min(7.4vw,4.4svh,46px)}#tName.en span{font-size:min(9vw,36px)}#tmStartAd{margin-bottom:-16px!important}}
 </style>
 </head>
 <body>
@@ -318,7 +320,7 @@ input{font-family:inherit;-webkit-user-select:text;user-select:text}
 <script src="sfx.js?v=1"></script>
 <script src="data.js?v=1"></script>
 <script src="judge.js?v=1"></script>
-<script src="game.js?v=5"></script>
+<script src="game.js?v=6"></script>
 <script src="support.js?v=4" data-ja="生ビール" data-en="a beer"></script>
 </body>
 </html>
